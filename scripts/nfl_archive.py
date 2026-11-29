@@ -26,8 +26,11 @@ def get(u):
             raw = r.read()
         while raw[:2] == b'\x1f\x8b':
             raw = gzip.decompress(raw)
+        txt = raw.decode('utf-8', 'replace').strip()
+        if not txt.startswith('{') and '(' in txt:  # JSONP: YUI.Env.onRecapLoaded( {...} );
+            txt = txt[txt.index('(') + 1:txt.rindex(')')]
         try:
-            return 200, json.loads(raw)
+            return 200, json.loads(txt)
         except ValueError:
             return 'nonjson:' + repr(raw[:120]), None
     except urllib.error.HTTPError as e:

@@ -16,7 +16,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   run:
@@ -32,9 +32,15 @@ jobs:
       - name: Fetch
         if: inputs.mode == 'fetch'
         run: python scripts/nfl_archive.py fetch "${{ inputs.league_id }}" nfl_archive.json "${{ inputs.years }}"
-      - name: Keep the download
+      - name: Save the download to the nfl-archive branch
         if: inputs.mode == 'fetch'
-        uses: actions/upload-artifact@v4
-        with:
-          name: nfl-archive
-          path: nfl_archive.json
+        run: |
+          git config user.name "grudge-ledger-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv nfl_archive.json /tmp/nfl_archive_${{ inputs.league_id }}.json
+          git checkout --orphan nfl-archive
+          git rm -rq --cached . && git clean -fdq -e .git
+          cp /tmp/nfl_archive_${{ inputs.league_id }}.json .
+          git add nfl_archive_${{ inputs.league_id }}.json
+          git commit -qm "NFL.com archive download for league ${{ inputs.league_id }}"
+          git push -f origin nfl-archive

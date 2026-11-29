@@ -7,7 +7,7 @@ Prints a one-line summary and sets `changed=true|false` for the workflow.
 import datetime, json, os, sys, urllib.request, urllib.error
 
 LEAGUE_ID = 1695226813
-DATA = os.path.join(os.path.dirname(__file__), '..', 'data', 'league.json')
+DATA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'data', 'league.json')
 # ESPN team id -> manager name used on the page
 TM = {1: 'Mayhew', 2: 'Joe', 3: 'Proud', 4: 'Andrew', 5: 'Doug', 6: 'TimO', 7: 'Kingy', 8: 'Mr Coin'}
 
@@ -34,8 +34,10 @@ def main():
         sys.exit('ESPN_S2 / ESPN_SWID secrets are missing. Add them under Settings > Secrets and variables > Actions.')
     cookies = f'espn_s2={s2}; SWID={swid}'
     S = json.load(open(DATA))
+    lid = S.get('espn', {}).get('leagueId', LEAGUE_ID)
+    tmap = {int(k): v for k, v in S['espn']['teams'].items()} if S.get('espn', {}).get('teams') else TM
     year = S['current']['year']
-    base = f'https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{year}/segments/0/leagues/{LEAGUE_ID}'
+    base = f'https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{year}/segments/0/leagues/{lid}'
     try:
         st = get(base + '?view=mSettings&view=mTeam', cookies)
         cur, sp = st['status']['currentMatchupPeriod'], st['scoringPeriodId']
@@ -54,8 +56,8 @@ def main():
     for m in sb['schedule']:
         if not m.get('away'): continue  # byes
         wk, h, a = m['matchupPeriodId'], m['home']['teamId'], m['away']['teamId']
-        if h not in TM or a not in TM: continue
-        A, B = TM[h], TM[a]
+        if h not in tmap or a not in tmap: continue
+        A, B = tmap[h], tmap[a]
         hp, ap = m['home'].get('totalPoints', 0), m['away'].get('totalPoints', 0)
         if m.get('winner') not in ('UNDECIDED', None) and wk <= reg and wk >= cur - 3:
             key = (wk, frozenset((A, B))); g = idx.get(key)

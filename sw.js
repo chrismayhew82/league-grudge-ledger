@@ -1,5 +1,5 @@
 // Offline support: app shell cached; league data always tried fresh first.
-const CACHE = 'grudge-ledger-v2';
+const CACHE = 'grudge-ledger-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -13,9 +13,9 @@ self.addEventListener('fetch', e => {
   // Network first for data and the page, falling back to cache when offline.
   if (sameOrigin && (url.pathname.endsWith('/league.json') || e.request.mode === 'navigate' || url.pathname.endsWith('index.html'))) {
     e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put(url.pathname.endsWith('/league.json') ? 'data/league.json' : e.request, copy));
+      const copy = r.clone(); caches.open(CACHE).then(c => c.put(url.pathname.endsWith('/league.json') ? url.pathname : e.request, copy));
       return r;
-    }).catch(() => caches.match(url.pathname.endsWith('/league.json') ? 'data/league.json' : e.request).then(r => r || caches.match('index.html'))));
+    }).catch(() => caches.match(url.pathname.endsWith('/league.json') ? url.pathname : e.request).then(r => r || caches.match('index.html'))));
     return;
   }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {

@@ -64,8 +64,17 @@ def main():
             return fn + (' ' + ln[:1] if firsts[fn] > 1 and ln else '')
         return dn or (t.get('name') or f"{t.get('location', '')} {t.get('nickname', '')}").strip() or f"Team {t['id']}"
 
+    # owners without a member record: label them by their most recent team name
+    latest = {}
+    for y in sorted(raw):
+        for t in raw[y].get('teams', []):
+            o = owner(t)
+            if o: latest[o] = (t.get('name') or f"{t.get('location', '')} {t.get('nickname', '')}").strip()
+
     def key(t):
-        return mname(owner(t), t)
+        o = owner(t)
+        if o and o not in members and o in latest: return latest[o]
+        return mname(o, t)
 
     history = []
     for y in sorted(raw, reverse=True):
@@ -73,7 +82,8 @@ def main():
         d = raw[y]; teams = []
         for t in d.get('teams', []):
             r = (t.get('record') or {}).get('overall') or {}
-            teams.append({'team': key(t), 'tn': t.get('name') or '', 'w': r.get('wins', 0), 'l': r.get('losses', 0),
+            if (t.get('name') or '').strip().lower() == 'bye week': continue  # dummy team in odd-sized years
+            teams.append({'team': key(t), 'o': owner(t) or '', 'tn': t.get('name') or '', 'w': r.get('wins', 0), 'l': r.get('losses', 0),
                           't': r.get('ties', 0), 'pf': round(r.get('pointsFor', 0), 2), 'pa': round(r.get('pointsAgainst', 0), 2),
                           'finish': t.get('rankCalculatedFinal') or t.get('finalStandingsPosition') or t.get('playoffSeed') or 0})
         if teams and any(x['w'] + x['l'] for x in teams):
@@ -107,7 +117,7 @@ def main():
     print('Managers now:', sorted(tm.values()))
     print('Seasons saved:', [h['year'] for h in history], '| current games:', len(games), '| reg weeks:', reg)
     for h in history:
-        print(h['year'], [(x['team'], x['tn'], f"{x['w']}-{x['l']}", x['finish']) for x in sorted(h['teams'], key=lambda x: x['finish'])])
+        print(h['year'], [(x['team'], x['o'][1:9], x['tn'], f"{x['w']}-{x['l']}", x['finish']) for x in sorted(h['teams'], key=lambda x: x['finish'])])
 
 
 if __name__ == '__main__':

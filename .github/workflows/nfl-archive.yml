@@ -1,0 +1,40 @@
+name: NFL.com archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: probe or fetch
+        required: true
+        default: probe
+      league_id:
+        description: NFL.com league id
+        required: true
+      years:
+        description: Comma-separated seasons (fetch only)
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe
+        if: inputs.mode == 'probe'
+        run: python scripts/nfl_archive.py probe "${{ inputs.league_id }}"
+      - name: Fetch
+        if: inputs.mode == 'fetch'
+        run: python scripts/nfl_archive.py fetch "${{ inputs.league_id }}" nfl_archive.json "${{ inputs.years }}"
+      - name: Keep the download
+        if: inputs.mode == 'fetch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-archive
+          path: nfl_archive.json

@@ -1,0 +1,39 @@
+name: Bootstrap league
+
+on:
+  workflow_dispatch:
+    inputs:
+      league_id:
+        description: ESPN league id
+        required: true
+      out:
+        description: Output data file
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: espn-sync
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull every season from ESPN
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: python scripts/bootstrap_espn.py "${{ inputs.league_id }}" "${{ inputs.out }}"
+      - name: Save
+        run: |
+          git config user.name "grudge-ledger-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.out }}"
+          git commit -m "Bootstrap ${{ inputs.out }} from ESPN" || echo "nothing to commit"
+          git push

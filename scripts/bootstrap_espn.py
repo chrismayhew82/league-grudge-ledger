@@ -62,7 +62,7 @@ def main():
         fn, ln, dn = members.get(oid, ('', '', ''))
         if fn:
             return fn + (' ' + ln[:1] if firsts[fn] > 1 and ln else '')
-        return dn or (t.get('name') or f"{t.get('location', '')} {t.get('nickname', '')}").strip() or f"Team {t['id']}"
+        return dn or latest.get(oid) or (t.get('name') or f"{t.get('location', '')} {t.get('nickname', '')}").strip() or f"Team {t['id']}"
 
     # owners without a member record: label them by their most recent team name
     latest = {}
@@ -89,6 +89,7 @@ def main():
         if teams and any(x['w'] + x['l'] for x in teams):
             for x in teams:
                 if not x['t']: x.pop('t')
+            teams.sort(key=lambda x: (-(x['w'] + x.get('t', 0) / 2), -x['pf']))  # regular-season ladder order
             history.append({'year': y, 'teams': teams})
 
     # current season: completed regular-season games

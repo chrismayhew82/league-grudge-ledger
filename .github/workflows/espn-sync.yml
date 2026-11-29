@@ -31,12 +31,19 @@ jobs:
         env:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           ESPN_SWID: ${{ secrets.ESPN_SWID }}
-        run: python scripts/sync_espn.py
+        run: python scripts/sync_espn.py data/league.json
+      - name: Pull scores from ESPN (Touchdown League)
+        id: sync2
+        if: always()
+        env:
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: python scripts/sync_espn.py touchdown/data/league.json
       - name: Save changes
-        if: steps.sync.outputs.changed == 'true'
+        if: always() && (steps.sync.outputs.changed == 'true' || steps.sync2.outputs.changed == 'true')
         run: |
           git config user.name "grudge-ledger-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/league.json
-          git commit -m "ESPN sync: ${{ steps.sync.outputs.summary }}"
+          git add data/league.json touchdown/data/league.json
+          git commit -m "ESPN sync: ${{ steps.sync.outputs.summary }} | Touchdown: ${{ steps.sync2.outputs.summary }}"
           git push

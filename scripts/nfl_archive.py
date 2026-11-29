@@ -24,11 +24,12 @@ def get(u):
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
             raw = r.read()
-        try:
+        while raw[:2] == b'\x1f\x8b':
             raw = gzip.decompress(raw)
-        except OSError:
-            pass
-        return 200, json.loads(raw)
+        try:
+            return 200, json.loads(raw)
+        except ValueError:
+            return 'nonjson:' + repr(raw[:120]), None
     except urllib.error.HTTPError as e:
         return e.code, None
     except Exception as e:  # network / parse
@@ -46,9 +47,13 @@ def probe(lid):
         if code == 200 and not by.get(('sample', y)):
             by[('sample', y)] = True
             print(f'--- sample {y} 1-{b}:', json.dumps(data)[:1500])
+    for (y, b), (code, data) in res:
+        if str(code).startswith('nonjson') and not by.get(('nj', y)):
+            by[('nj', y)] = True; print('nonjson', y, b, code)
+    c, d = get(url(1936810, 2023, 1, 3, 7)); print('control 1936810 2023 w1 3-7:', c, json.dumps(d)[:300] if d else '')
     for y in range(2005, 2022):
         hits = [b for b, c in by[y] if c == 200]
-        codes = sorted({str(c) for b, c in by[y]})
+        codes = sorted({str(c)[:12] for b, c in by[y]})
         print(y, 'hits(1 vs):', hits, 'codes:', codes)
 
 

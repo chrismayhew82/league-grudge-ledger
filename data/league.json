@@ -1074,7 +1074,7 @@
  "live": {
   "week": 12,
   "playoffs": false,
-  "updated": "2026-11-30T11:14+10:00",
+  "updated": "2026-11-30T14:06+10:00",
   "matchups": [
    {
     "a": "Doug",
@@ -1084,9 +1084,9 @@
     "aj": 90,
     "b": "Proud",
     "bn": "TUTEN MY OWN HORN",
-    "bs": 114.0,
+    "bs": 129.5,
     "bp": 0.99,
-    "bj": 120,
+    "bj": 130,
     "final": false
    },
    {
@@ -1110,7 +1110,7 @@
     "aj": 70,
     "b": "Mr Coin",
     "bn": "Mr Coin 2.0",
-    "bs": 104.0,
+    "bs": 115.5,
     "bp": 0.99,
     "bj": 117,
     "final": false
@@ -1118,13 +1118,13 @@
    {
     "a": "Joe",
     "an": "Peter Mahomes",
-    "as": 101.5,
-    "ap": 0.91,
-    "aj": 119,
+    "as": 115.5,
+    "ap": 0.89,
+    "aj": 117,
     "b": "Kingy",
     "bn": "Purdy Mouth",
     "bs": 93.0,
-    "bp": 0.09,
+    "bp": 0.11,
     "bj": 112,
     "final": false
    }

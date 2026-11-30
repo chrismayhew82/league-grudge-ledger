@@ -1815,7 +1815,7 @@
  "live": {
   "week": 12,
   "playoffs": false,
-  "updated": "2026-11-30T14:06+10:00",
+  "updated": "2026-11-30T21:27+10:00",
   "matchups": [
    {
     "a": "Christopher",
@@ -1825,9 +1825,9 @@
     "aj": 224,
     "b": "Joseph",
     "bn": "Dharma Initiative",
-    "bs": 131.0,
+    "bs": 135.0,
     "bp": 0.01,
-    "bj": 147,
+    "bj": 148,
     "final": false
    },
    {
@@ -1847,12 +1847,12 @@
     "a": "Tim O",
     "an": "Tush Pushers",
     "as": 158.0,
-    "ap": 0.99,
-    "aj": 159,
+    "ap": 1.0,
+    "aj": 158,
     "b": "Tim P",
     "bn": "Hall or Nothing",
     "bs": 122.0,
-    "bp": 0.01,
+    "bp": 0.0,
     "bj": 122,
     "final": false
    }

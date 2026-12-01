@@ -1,5 +1,5 @@
 // Offline support: app shell cached; league data always tried fresh first.
-const CACHE = 'touchdown-league-v1';
+const CACHE = 'touchdown-league-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -12,7 +12,8 @@ self.addEventListener('fetch', e => {
   const sameOrigin = url.origin === self.location.origin;
   // Network first for data and the page, falling back to cache when offline.
   if (sameOrigin && (url.pathname.endsWith('/league.json') || e.request.mode === 'navigate' || url.pathname.endsWith('index.html'))) {
-    e.respondWith(fetch(e.request).then(r => {
+    // bypass the browser's HTTP cache (GitHub Pages sets max-age=600) so updates show straight away
+    e.respondWith(fetch(e.request.mode === 'navigate' ? url.href : e.request, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(url.pathname.endsWith('/league.json') ? url.pathname : e.request, copy));
       return r;
     }).catch(() => caches.match(url.pathname.endsWith('/league.json') ? url.pathname : e.request).then(r => r || caches.match('index.html'))));

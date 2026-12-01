@@ -211,6 +211,7 @@ body{background:var(--turf);color:var(--chalk);font-family:var(--f-body);font-si
 .footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--chalk-dim);display:flex;flex-direction:column;gap:6px}
 .xlink{position:absolute;top:16px;right:18px;z-index:3;font:600 13px var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.25)}.xlink:hover{color:var(--chalk);border-color:var(--flag)}.board-top .eyebrow{padding-right:170px}@media (max-width:560px){.xlink{top:12px;right:12px;font-size:11px;padding:4px 9px}.board-top .eyebrow{padding-right:0;margin-top:22px}}
 .yr .fn{margin-top:8px;font-size:12px;line-height:1.35;color:var(--chalk-dim)}
+.notes{margin:12px 0 0;padding:0;list-style:none}.notes li{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -515,7 +516,7 @@ function renderAllTime(at){
     el('div',{class:'sec-head'},[el('div',null,[el('div',{class:'eyebrow',text:'All time · includes '+S.current.year+' so far'}),el('h2',{text:'The ledger of glory and shame'})]),
       nRet?el('div',{class:'seg',role:'group','aria-label':'Managers shown'},[['active','Active'],['all','All-time']].map(function(o){return el('button',{'aria-pressed':String(ui.ledgerView===o[0]),onclick:function(){ui.ledgerView=o[0];render();},text:o[1]});})):null]),
     el('div',{class:'tbl-wrap'},[tbl]),
-    el('p',{class:'note',text:'Tap a column to sort. PF and PA v avg are the average of each season’s ratio to the league average. Luck = actual wins minus the wins each season’s points for and against would predict (a Pythagorean formula tuned to this league’s results); + means you’ve won more than your scoring deserved. Minor premiership = top of the regular season, wooden spoon = bottom of it (both count the current leader and cellar). Rings, runner-up, 3rd and the Turd come from final placings in completed seasons.'})
+    el('ul',{class:'note notes'},[el('li',{text:'Tap a column to sort.'}),el('li',{text:'PF and PA v avg: the average of each season’s ratio to the league average.'}),el('li',{text:'Luck: actual wins minus the wins each season’s points for and against would predict (a Pythagorean formula tuned to this league’s results). + means you’ve won more than your scoring deserved.'}),el('li',{text:'Minor premiership: top of the regular season. Wooden spoon: bottom of it. Both count the current leader and cellar.'}),el('li',{text:'Rings, runner-up, 3rd and the Turd: from final placings in completed seasons.'})])
   ]);
 }
 function sortBy(k){if(ui.sortKey===k)ui.sortDir*=-1;else{ui.sortKey=k;ui.sortDir=k==='team'?1:-1;}render();var t=document.getElementById('ledger');}

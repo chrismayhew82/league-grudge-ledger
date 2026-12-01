@@ -1074,7 +1074,7 @@
  "live": {
   "week": 12,
   "playoffs": false,
-  "updated": "2026-12-01T14:19+10:00",
+  "updated": "2026-12-01T14:24+10:00",
   "matchups": [
    {
     "a": "Doug",
@@ -1127,6 +1127,51 @@
     "bp": 1.0,
     "bj": 121,
     "final": false
+   }
+  ]
+ },
+ "schedule": {
+  "regularSeasonWeeks": 14,
+  "upcoming": [
+   {
+    "wk": 13,
+    "a": "Andrew",
+    "b": "Doug"
+   },
+   {
+    "wk": 13,
+    "a": "Mayhew",
+    "b": "Joe"
+   },
+   {
+    "wk": 13,
+    "a": "Mr Coin",
+    "b": "Kingy"
+   },
+   {
+    "wk": 13,
+    "a": "Proud",
+    "b": "TimO"
+   },
+   {
+    "wk": 14,
+    "a": "Doug",
+    "b": "TimO"
+   },
+   {
+    "wk": 14,
+    "a": "Joe",
+    "b": "Andrew"
+   },
+   {
+    "wk": 14,
+    "a": "Kingy",
+    "b": "Proud"
+   },
+   {
+    "wk": 14,
+    "a": "Mr Coin",
+    "b": "Mayhew"
    }
   ]
  }

@@ -1815,7 +1815,7 @@
  "live": {
   "week": 12,
   "playoffs": false,
-  "updated": "2026-12-01T14:19+10:00",
+  "updated": "2026-12-01T14:24+10:00",
   "matchups": [
    {
     "a": "Christopher",
@@ -1855,6 +1855,56 @@
     "bp": 0.0,
     "bj": 122,
     "final": false
+   }
+  ]
+ },
+ "schedule": {
+  "regularSeasonWeeks": 15,
+  "upcoming": [
+   {
+    "wk": 13,
+    "a": "Andrew",
+    "b": "Joseph"
+   },
+   {
+    "wk": 13,
+    "a": "Christopher",
+    "b": "Tim P"
+   },
+   {
+    "wk": 13,
+    "a": "Michael",
+    "b": "Tim O"
+   },
+   {
+    "wk": 14,
+    "a": "Christopher",
+    "b": "Andrew"
+   },
+   {
+    "wk": 14,
+    "a": "Joseph",
+    "b": "Tim O"
+   },
+   {
+    "wk": 14,
+    "a": "Michael",
+    "b": "Tim P"
+   },
+   {
+    "wk": 15,
+    "a": "Christopher",
+    "b": "Michael"
+   },
+   {
+    "wk": 15,
+    "a": "Tim O",
+    "b": "Andrew"
+   },
+   {
+    "wk": 15,
+    "a": "Tim P",
+    "b": "Joseph"
    }
   ]
  }

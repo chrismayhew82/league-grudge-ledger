@@ -211,6 +211,7 @@ body{background:var(--turf);color:var(--chalk);font-family:var(--f-body);font-si
 .footer{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--chalk-dim);display:flex;flex-direction:column;gap:6px}
 .board::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:2;background:repeating-linear-gradient(90deg,#e63946 0 22px,#f5f7fc 22px 44px)}
 .xlink{position:absolute;top:16px;right:18px;z-index:3;font:600 13px var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.25)}.xlink:hover{color:var(--chalk);border-color:var(--flag)}.board-top .eyebrow{padding-right:170px}@media (max-width:560px){.xlink{top:12px;right:12px;font-size:11px;padding:4px 9px}.board-top .eyebrow{padding-right:0;margin-top:22px}}
+.yr .fn{margin-top:8px;font-size:12px;line-height:1.35;color:var(--chalk-dim)}
 </style>
 </head>
 <body>
@@ -253,11 +254,16 @@ function allSeasons(){
   var hist=S.history.map(function(s){var rows=s.teams.map(function(t,i){var o={};for(var k in t)o[k]=t[k];return o;});decorate(rows);return {year:s.year,teams:rows};});
   return [cur].concat(hist);
 }
+function luckExponent(seasons){
+  var rows=[];seasons.forEach(function(s){s.teams.forEach(function(t){if(t.pf>0&&t.pa>0&&(t.w+t.l+(t.t||0))>0)rows.push(t);});});
+  var best=null;for(var k=1;k<=20;k+=0.25){var e=0;rows.forEach(function(t){var g=t.w+t.l+(t.t||0),p=Math.pow(t.pf,k)/(Math.pow(t.pf,k)+Math.pow(t.pa,k));e+=Math.pow((t.w+(t.t||0)/2)/g-p,2);});if(!best||e<best.e)best={k:k,e:e};}
+  return best?best.k:5;
+}
 function allTime(){
-  var seasons=allSeasons(),m={};
+  var seasons=allSeasons(),m={},LK=luckExponent(seasons);
   seasons.forEach(function(s){var n=s.teams.length;s.teams.forEach(function(t,i){
-    var a=m[t.team]||(m[t.team]={team:t.team,w:0,l:0,t:0,pfr:[],par:[],mp:0,spoon:0,fin:{},seasons:0,lastTitle:null,firstYear:s.year,pf:0});
-    a.w+=t.w;a.l+=t.l;a.t+=t.t||0;a.pfr.push(t.pfr);a.par.push(t.par);a.seasons++;a.pf+=t.pf;if(s.year<a.firstYear)a.firstYear=s.year;
+    var a=m[t.team]||(m[t.team]={team:t.team,w:0,l:0,t:0,pfr:[],par:[],mp:0,spoon:0,fin:{},seasons:0,lastTitle:null,firstYear:s.year,pf:0,luck:0});
+    a.w+=t.w;a.l+=t.l;a.t+=t.t||0;if(t.pf>0&&t.pa>0){var gp=t.w+t.l+(t.t||0);a.luck+=(t.w+(t.t||0)/2)-gp*Math.pow(t.pf,LK)/(Math.pow(t.pf,LK)+Math.pow(t.pa,LK));}a.pfr.push(t.pfr);a.par.push(t.par);a.seasons++;a.pf+=t.pf;if(s.year<a.firstYear)a.firstYear=s.year;
     if(i===0)a.mp++; if(i===n-1)a.spoon++;
     if(!s.live&&t.finish){var key=t.finish===n?'turd':t.finish;a.fin[key]=(a.fin[key]||0)+1;if(t.finish===1&&(a.lastTitle==null||s.year>a.lastTitle))a.lastTitle=s.year;}
   });});
@@ -492,7 +498,7 @@ function teamSel(teams,id){var s=el('select',{id:id,'aria-label':'Team'},[el('op
 
 /* ---------- all time ---------- */
 function renderAllTime(at){
-  var cols=[['team','Manager'],['champ','Rings'],['turd','Turd'],['seasons','Yrs'],['w','W'],['l','L'],['pct','Win%'],['pfv','PF v avg'],['pav','PA v avg'],['mp','Minor prem.'],['spoon','Spoons'],['ru','Runner-up'],['third','3rd']];
+  var cols=[['team','Manager'],['champ','Rings'],['turd','Turd'],['seasons','Yrs'],['w','W'],['l','L'],['pct','Win%'],['pfv','PF v avg'],['pav','PA v avg'],['luck','Luck'],['mp','Minor prem.'],['spoon','Spoons'],['ru','Runner-up'],['third','3rd']];
   var k=ui.sortKey,d=ui.sortDir,nRet=at.filter(function(a){return !isActive(a);}).length;
   at=ui.ledgerView==='active'?at.filter(isActive):at.slice();
   at.sort(function(a,b){var x=a[k],y=b[k];if(typeof x==='string')return d*x.localeCompare(y);return d*(x-y)||b.w-a.w;});
@@ -504,12 +510,13 @@ function renderAllTime(at){
       el('td',{class:'team l'},[a.team,act?null:el('span',{class:'tag ret',text:'Retired'})]),el('td',null,[med(a.champ,'g')]),el('td',null,[med(a.turd,'t')]),el('td',{text:a.seasons}),el('td',{text:a.w}),el('td',{text:a.l}),
       el('td',null,[pct(a.pct),el('span',{class:'bar'},[el('i',{style:'width:'+(a.pct/maxPct*100).toFixed(1)+'%'})])]),
       el('td',{class:a.pfv>=1?'up':'down',text:ratio(a.pfv)}),el('td',{class:a.pav<=1?'up':'down',text:ratio(a.pav)}),
+      el('td',{class:a.luck>=0?'up':'down',title:'Wins above or below what their points for and against would predict',text:(a.luck>=0?'+':'')+a.luck.toFixed(1)}),
       el('td',{text:a.mp}),el('td',null,[med(a.spoon,'t')]),el('td',null,[med(a.ru,'s')]),el('td',null,[med(a.third,'b')])]);}))]);
   return el('section',{class:'sec',id:'ledger'},[
     el('div',{class:'sec-head'},[el('div',null,[el('div',{class:'eyebrow',text:'All time · includes '+S.current.year+' so far'}),el('h2',{text:'The ledger of glory and shame'})]),
       nRet?el('div',{class:'seg',role:'group','aria-label':'Managers shown'},[['active','Active'],['all','All-time']].map(function(o){return el('button',{'aria-pressed':String(ui.ledgerView===o[0]),onclick:function(){ui.ledgerView=o[0];render();},text:o[1]});})):null]),
     el('div',{class:'tbl-wrap'},[tbl]),
-    el('p',{class:'note',text:'Tap a column to sort. PF and PA v avg are the average of each season’s ratio to the league average. Minor premiership = top of the regular season, wooden spoon = bottom of it (both count the current leader and cellar). Rings, runner-up, 3rd and the Turd come from final placings in completed seasons.'})
+    el('p',{class:'note',text:'Tap a column to sort. PF and PA v avg are the average of each season’s ratio to the league average. Luck = actual wins minus the wins each season’s points for and against would predict (a Pythagorean formula tuned to this league’s results); + means you’ve won more than your scoring deserved. Minor premiership = top of the regular season, wooden spoon = bottom of it (both count the current leader and cellar). Rings, runner-up, 3rd and the Turd come from final placings in completed seasons.'})
   ]);
 }
 function sortBy(k){if(ui.sortKey===k)ui.sortDir*=-1;else{ui.sortKey=k;ui.sortDir=k==='team'?1:-1;}render();var t=document.getElementById('ledger');}
@@ -569,7 +576,8 @@ function renderHonour(){
     return el('div',{class:'yr'},[el('div',{class:'y',text:s.year}),
       el('div',{class:'row'},[el('span',{class:'k',text:'Champ'}),el('b',{text:who(1)+(ch&&ch.placeNote?' '+ch.placeNote:'')})]),
       el('div',{class:'row'},[el('span',{class:'k',text:'Runner-up'}),el('span',{text:who(2)})]),
-      el('div',{class:'row'},[el('span',{class:'k',text:'Turd'}),el('span',{text:who(n)})])]);});
+      el('div',{class:'row'},[el('span',{class:'k',text:'Turd'}),el('span',{text:who(n)})]),
+      s.footnote?el('div',{class:'fn',text:s.footnote}):null]);});
   return el('section',{class:'sec',id:'honour'},[
     el('div',{class:'sec-head'},[el('div',null,[el('div',{class:'eyebrow',text:'Roll of honour'}),el('h2',{text:'Rings and turds, year by year'})])]),
     el('div',{class:'honour'},cards)

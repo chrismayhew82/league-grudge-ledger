@@ -595,8 +595,7 @@
      "pf": 1756.26,
      "pa": 1647.7,
      "finish": 1,
-     "note": "*",
-     "placeNote": "**"
+     "note": "*"
     },
     {
      "team": "Proud",
@@ -638,7 +637,8 @@
      "pa": 1803.82,
      "finish": 5
     }
-   ]
+   ],
+   "footnote": "* 2022 finals were scheduled as two games, but only one was ever played."
   },
   {
    "year": 2021,

@@ -53,6 +53,7 @@ def main():
     idx = {(g['wk'], frozenset((g['a'], g['b']))): g for g in games}
     added = []
     live = []
+    upcoming = []
     for m in sb['schedule']:
         if not m.get('away'): continue  # byes
         wk, h, a = m['matchupPeriodId'], m['home']['teamId'], m['away']['teamId']
@@ -70,6 +71,8 @@ def main():
             win = {'HOME': A, 'AWAY': B}.get(m.get('winner'))
             if g['as'] == g['bs'] and win: g['w'] = win
             else: g.pop('w', None)
+        if cur < wk <= reg:
+            upcoming.append({'wk': wk, 'a': A, 'b': B})
         if wk == cur:
             H, W = m['home'], m['away']
             live.append({'a': A, 'an': names.get(h, ''), 'as': round(H.get('totalPointsLive', hp) or 0, 2),
@@ -80,6 +83,7 @@ def main():
     games.sort(key=lambda g: (g['wk'], g['id']))
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=10)))
     S['live'] = {'week': cur, 'playoffs': cur > reg, 'updated': now.isoformat(timespec='minutes'), 'matchups': live}
+    S['schedule'] = {'regularSeasonWeeks': reg, 'upcoming': sorted(upcoming, key=lambda u: (u['wk'], u['a']))}
     changed = core(S) != before
     if changed:
         S['updated'] = now.strftime('%-d %b %Y')

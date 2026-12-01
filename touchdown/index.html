@@ -524,7 +524,10 @@ function sortBy(k){if(ui.sortKey===k)ui.sortDir*=-1;else{ui.sortKey=k;ui.sortDir
 
 /* ---------- hall of fame ---------- */
 function renderHall(at){
-  var ret=at.filter(function(a){return !isActive(a);}).sort(function(a,b){return b.champ-a.champ||b.w-a.w;});
+  // named managers first (label isn't just one of their ESPN team names), then by first season played
+  var tnames={};S.history.forEach(function(s){s.teams.forEach(function(t){if(t.tn)tnames[t.tn]=1;});});
+  function unnamed(a){return tnames[a.team]?1:0;}
+  var ret=at.filter(function(a){return !isActive(a);}).sort(function(a,b){return unnamed(a)-unnamed(b)||a.firstYear-b.firstYear||a.team.localeCompare(b.team);});
   if(!ret.length)return null;
   function best(k,hi){var v=at.map(function(a){return a[k];});return hi?Math.max.apply(null,v):Math.min.apply(null,v);}
   var cards=ret.map(function(a){

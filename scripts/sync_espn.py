@@ -83,7 +83,11 @@ def main():
     games.sort(key=lambda g: (g['wk'], g['id']))
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=10)))
     S['live'] = {'week': cur, 'playoffs': cur > reg, 'updated': now.isoformat(timespec='minutes'), 'matchups': live}
-    S['schedule'] = {'regularSeasonWeeks': reg, 'upcoming': sorted(upcoming, key=lambda u: (u['wk'], u['a']))}
+    ss = st['settings'].get('scheduleSettings', {})
+    S['schedule'] = {'regularSeasonWeeks': reg, 'playoffTeams': ss.get('playoffTeamCount'),
+                     'tiebreak': ss.get('playoffSeedingRule') or st['settings'].get('playoffSeedingRule'),
+                     'divisions': [d.get('name') for d in ss.get('divisions', []) or []],
+                     'upcoming': sorted(upcoming, key=lambda u: (u['wk'], u['a']))}
     changed = core(S) != before
     if changed:
         S['updated'] = now.strftime('%-d %b %Y')

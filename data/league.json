@@ -1074,7 +1074,7 @@
  "live": {
   "week": 12,
   "playoffs": false,
-  "updated": "2026-12-01T14:24+10:00",
+  "updated": "2026-12-01T14:28+10:00",
   "matchups": [
    {
     "a": "Doug",
@@ -1132,6 +1132,11 @@
  },
  "schedule": {
   "regularSeasonWeeks": 14,
+  "playoffTeams": 6,
+  "tiebreak": "TOTAL_POINTS_SCORED",
+  "divisions": [
+   "League Standings"
+  ],
   "upcoming": [
    {
     "wk": 13,

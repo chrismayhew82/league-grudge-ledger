@@ -553,7 +553,10 @@ function st(v,l){return el('div',null,[el('b',{text:v}),el('span',{text:l})]);}
 /* ---------- finish grid ---------- */
 function renderGrid(at){
   var years=[S.current.year].concat(S.history.map(function(s){return s.year;}).sort(function(a,b){return b-a;}));
-  var mgrs=at.slice().sort(function(a,b){return (isActive(b)-isActive(a))||b.w-a.w;});
+  var tnames={};S.history.forEach(function(s){s.teams.forEach(function(t){if(t.tn)tnames[t.tn]=1;});});
+  function unnamed(m){return tnames[m.team]?1:0;}
+  // active by wins; retired: named managers first, then by first season played
+  var mgrs=at.slice().sort(function(a,b){var x=isActive(a),y=isActive(b);if(x!==y)return y-x;if(x)return b.w-a.w;return unnamed(a)-unnamed(b)||a.firstYear-b.firstYear||a.team.localeCompare(b.team);});
   var lookup={};S.history.forEach(function(s){var n=s.teams.length;s.teams.forEach(function(t){lookup[t.team+'|'+s.year]={f:t.finish,n:n,note:t.note||t.placeNote};});});
   currentTable().forEach(function(t,i,arr){lookup[t.team+'|'+S.current.year]={f:i+1,n:arr.length,live:true};});
   var g=el('div',{class:'fgrid',style:'grid-template-columns:110px repeat('+years.length+',minmax(40px,1fr))'});

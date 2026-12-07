@@ -260,11 +260,23 @@ function luckExponent(seasons){
   var best=null;for(var k=1;k<=20;k+=0.25){var e=0;rows.forEach(function(t){var g=t.w+t.l+(t.t||0),p=Math.pow(t.pf,k)/(Math.pow(t.pf,k)+Math.pow(t.pa,k));e+=Math.pow((t.w+(t.t||0)/2)/g-p,2);});if(!best||e<best.e)best={k:k,e:e};}
   return best?best.k:5;
 }
+// all-play luck: each week, expected wins = share of the other teams you outscored; luck = actual wins - expected
+function allPlayLuck(){
+  if(!WEEKLY)return {};
+  var games=WEEKLY.games.filter(function(g){return !g[6];}).map(function(g){return {y:g[0],wk:g[1],a:g[2],as:g[3],b:g[4],bs:g[5]};});
+  S.current.games.forEach(function(g){games.push({y:S.current.year,wk:g.wk,a:g.a,as:g.as,b:g.b,bs:g.bs,w:g.w});});
+  var by={},out={};games.forEach(function(g){var k=g.y+'|'+g.wk;(by[k]||(by[k]=[])).push(g);});
+  Object.keys(by).forEach(function(k){var gs=by[k],y=gs[0].y,sc={};gs.forEach(function(g){sc[g.a]=g.as;sc[g.b]=g.bs;});
+    var names=Object.keys(sc),n=names.length,o=out[y]||(out[y]={});
+    names.forEach(function(t){var beat=0;names.forEach(function(u){if(u!==t&&sc[t]>sc[u])beat++;});o[t]=(o[t]||0)-beat/(n-1);});
+    gs.forEach(function(g){var aw=g.as>g.bs||(g.as===g.bs&&g.w===g.a);var win=aw?g.a:g.b;o[win]=(o[win]||0)+1;});});
+  return out;
+}
 function allTime(){
-  var seasons=allSeasons(),m={},LK=luckExponent(seasons);
+  var seasons=allSeasons(),m={},LK=luckExponent(seasons),AP=allPlayLuck();
   seasons.forEach(function(s){var n=s.teams.length;s.teams.forEach(function(t,i){
     var a=m[t.team]||(m[t.team]={team:t.team,w:0,l:0,t:0,pfr:[],par:[],mp:0,spoon:0,fin:{},seasons:0,lastTitle:null,firstYear:s.year,pf:0,luck:0});
-    a.w+=t.w;a.l+=t.l;a.t+=t.t||0;if(t.pf>0&&t.pa>0){var gp=t.w+t.l+(t.t||0);a.luck+=(t.w+(t.t||0)/2)-gp*Math.pow(t.pf,LK)/(Math.pow(t.pf,LK)+Math.pow(t.pa,LK));}a.pfr.push(t.pfr);a.par.push(t.par);a.seasons++;a.pf+=t.pf;if(s.year<a.firstYear)a.firstYear=s.year;
+    a.w+=t.w;a.l+=t.l;a.t+=t.t||0;if(AP[s.year]&&AP[s.year][t.team]!=null){a.luck+=AP[s.year][t.team];}else if(t.pf>0&&t.pa>0){var gp=t.w+t.l+(t.t||0);a.luck+=(t.w+(t.t||0)/2)-gp*Math.pow(t.pf,LK)/(Math.pow(t.pf,LK)+Math.pow(t.pa,LK));}a.pfr.push(t.pfr);a.par.push(t.par);a.seasons++;a.pf+=t.pf;if(s.year<a.firstYear)a.firstYear=s.year;
     if(i===0)a.mp++; if(i===n-1)a.spoon++;
     if(!s.live&&t.finish){var key=t.finish===n?'turd':t.finish;a.fin[key]=(a.fin[key]||0)+1;if(t.finish===1&&(a.lastTitle==null||s.year>a.lastTitle))a.lastTitle=s.year;}
   });});
@@ -665,8 +677,11 @@ function drawLuck(cur){
 
 /* ---------- loading ---------- */
 var lastStamp=null;
+var WEEKLY=null,weeklyTried=false;
+function loadWeekly(){if(weeklyTried)return Promise.resolve();weeklyTried=true;
+  return fetch('data/weekly.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){WEEKLY=d&&d.games?d:null;}).catch(function(){});}
 function load(){
-  return fetch('data/league.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  return loadWeekly().then(function(){return fetch('data/league.json?t='+Date.now(),{cache:'no-store'});}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(function(d){var stamp=JSON.stringify(d);if(stamp===lastStamp)return;lastStamp=stamp;S=d;if(!ui)initUi();render();})
   .catch(function(){if(!S){app.textContent='';app.appendChild(el('div',{class:'empty',text:'Could not load the league data. Check your connection and pull to refresh.'}));}});
 }

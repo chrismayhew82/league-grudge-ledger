@@ -41,7 +41,7 @@ def get(u):
 
 def probe(lid):
     # week 1, team 1 against everyone: a season exists if any of these answer
-    jobs = [(y, b) for y in range(2005, 2022) for b in range(2, 15)]
+    jobs = [(y, b) for y in range(2005, 2026) for b in range(2, 15)]
     with ThreadPoolExecutor(16) as ex:
         res = list(ex.map(lambda j: (j, get(url(lid, j[0], 1, 1, j[1]))), jobs))
     by = {}
@@ -54,7 +54,7 @@ def probe(lid):
         if str(code).startswith('nonjson') and not by.get(('nj', y)):
             by[('nj', y)] = True; print('nonjson', y, b, code)
     c, d = get(url(1936810, 2023, 1, 3, 7)); print('control 1936810 2023 w1 3-7:', c, json.dumps(d)[:300] if d else '')
-    for y in range(2005, 2022):
+    for y in range(2005, 2026):
         hits = [b for b, c in by[y] if c == 200]
         codes = sorted({str(c)[:12] for b, c in by[y]})
         print(y, 'hits(1 vs):', hits, 'codes:', codes)
@@ -75,5 +75,5 @@ if __name__ == '__main__':
     if cmd == 'probe':
         probe(lid)
     else:
-        yrs = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 and sys.argv[4] else list(range(2005, 2022))
+        yrs = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 and sys.argv[4] else list(range(2005, 2026))
         fetch(lid, sys.argv[3], yrs)

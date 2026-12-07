@@ -38,9 +38,8 @@ jobs:
           git config user.name "grudge-ledger-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mv nfl_archive.json /tmp/nfl_archive_${{ inputs.league_id }}.json
-          git checkout --orphan nfl-archive
-          git rm -rq --cached . && git clean -fdq -e .git
+          git fetch -q origin nfl-archive && git checkout -q nfl-archive || { git checkout -q --orphan nfl-archive; git rm -rq --cached .; git clean -fdq -e .git; }
           cp /tmp/nfl_archive_${{ inputs.league_id }}.json .
           git add nfl_archive_${{ inputs.league_id }}.json
           git commit -qm "NFL.com archive download for league ${{ inputs.league_id }}"
-          git push -f origin nfl-archive
+          git push -q origin nfl-archive

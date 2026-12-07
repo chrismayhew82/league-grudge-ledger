@@ -1839,7 +1839,7 @@
  "live": {
   "week": 13,
   "playoffs": false,
-  "updated": "2026-12-07T13:17+10:00",
+  "updated": "2026-12-07T17:51+10:00",
   "matchups": [
    {
     "a": "Andrew",
@@ -1858,12 +1858,12 @@
     "a": "Michael",
     "an": "Your Team Is My Bye Week",
     "as": 155.0,
-    "ap": 0.12,
-    "aj": 158,
+    "ap": 0.08,
+    "aj": 155,
     "b": "Tim O",
     "bn": "Tush Pushers",
     "bs": 128.0,
-    "bp": 0.88,
+    "bp": 0.92,
     "bj": 169,
     "final": false
    },
@@ -1871,13 +1871,13 @@
     "a": "Christopher",
     "an": "1982 Champs",
     "as": 154.0,
-    "ap": 0.7,
-    "aj": 158,
+    "ap": 0.75,
+    "aj": 154,
     "b": "Tim P",
     "bn": "Hall or Nothing",
-    "bs": 114.0,
-    "bp": 0.3,
-    "bj": 151,
+    "bs": 115.0,
+    "bp": 0.25,
+    "bj": 147,
     "final": false
    }
   ]

@@ -1106,19 +1106,19 @@
  "live": {
   "week": 13,
   "playoffs": false,
-  "updated": "2026-12-07T13:17+10:00",
+  "updated": "2026-12-07T17:51+10:00",
   "matchups": [
    {
     "a": "Andrew",
     "an": "No Fourths Given",
     "as": 72.5,
-    "ap": 0.43,
-    "aj": 75,
+    "ap": 1.0,
+    "aj": 72,
     "b": "Doug",
     "bn": "King Henry VIII",
-    "bs": 71.5,
-    "bp": 0.57,
-    "bj": 76,
+    "bs": 72.5,
+    "bp": 0.0,
+    "bj": 72,
     "final": false
    },
    {
@@ -1142,9 +1142,9 @@
     "aj": 109,
     "b": "Joe",
     "bn": "Peter Mahomes",
-    "bs": 98.0,
+    "bs": 107.0,
     "bp": 0.99,
-    "bj": 132,
+    "bj": 135,
     "final": false
    },
    {

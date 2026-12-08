@@ -340,6 +340,30 @@
     "as": 141.0,
     "b": "Michael",
     "bs": 138.0
+   },
+   {
+    "id": "espn13_1_2",
+    "wk": 13,
+    "a": "Christopher",
+    "as": 154.0,
+    "b": "Tim P",
+    "bs": 142.0
+   },
+   {
+    "id": "espn13_3_5",
+    "wk": 13,
+    "a": "Michael",
+    "as": 155.0,
+    "b": "Tim O",
+    "bs": 140.0
+   },
+   {
+    "id": "espn13_6_7",
+    "wk": 13,
+    "a": "Andrew",
+    "as": 92.0,
+    "b": "Joseph",
+    "bs": 59.0
    }
   ]
  },
@@ -1835,49 +1859,49 @@
    ]
   }
  ],
- "updated": "7 Dec 2026",
+ "updated": "8 Dec 2026",
  "live": {
-  "week": 13,
+  "week": 14,
   "playoffs": false,
-  "updated": "2026-12-07T17:51+10:00",
+  "updated": "2026-12-08T20:49+10:00",
   "matchups": [
    {
-    "a": "Andrew",
-    "an": "Ben down to Brown Town",
-    "as": 92.0,
-    "ap": 0.99,
-    "aj": 92,
-    "b": "Joseph",
-    "bn": "Dharma Initiative",
-    "bs": 47.0,
-    "bp": 0.01,
-    "bj": 56,
-    "final": false
-   },
-   {
-    "a": "Michael",
-    "an": "Your Team Is My Bye Week",
-    "as": 155.0,
-    "ap": 0.08,
-    "aj": 155,
+    "a": "Joseph",
+    "an": "Dharma Initiative",
+    "as": 0,
+    "ap": 0.42,
+    "aj": 133,
     "b": "Tim O",
     "bn": "Tush Pushers",
-    "bs": 128.0,
-    "bp": 0.92,
-    "bj": 169,
+    "bs": 0,
+    "bp": 0.58,
+    "bj": 147,
     "final": false
    },
    {
     "a": "Christopher",
     "an": "1982 Champs",
-    "as": 154.0,
-    "ap": 0.75,
-    "aj": 154,
+    "as": 0,
+    "ap": 0.76,
+    "aj": 174,
+    "b": "Andrew",
+    "bn": "Ben down to Brown Town",
+    "bs": 0,
+    "bp": 0.24,
+    "bj": 123,
+    "final": false
+   },
+   {
+    "a": "Michael",
+    "an": "Your Team Is My Bye Week",
+    "as": 0,
+    "ap": 0.78,
+    "aj": 175,
     "b": "Tim P",
     "bn": "Hall or Nothing",
-    "bs": 115.0,
-    "bp": 0.25,
-    "bj": 147,
+    "bs": 0,
+    "bp": 0.22,
+    "bj": 120,
     "final": false
    }
   ]
@@ -1890,21 +1914,6 @@
    "Division 1"
   ],
   "upcoming": [
-   {
-    "wk": 14,
-    "a": "Christopher",
-    "b": "Andrew"
-   },
-   {
-    "wk": 14,
-    "a": "Joseph",
-    "b": "Tim O"
-   },
-   {
-    "wk": 14,
-    "a": "Michael",
-    "b": "Tim P"
-   },
    {
     "wk": 15,
     "a": "Christopher",

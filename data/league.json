@@ -438,6 +438,38 @@
     "as": 70.5,
     "b": "Mr Coin",
     "bs": 115.5
+   },
+   {
+    "id": "espn13_1_2",
+    "wk": 13,
+    "a": "Mayhew",
+    "as": 109.0,
+    "b": "Joe",
+    "bs": 117.5
+   },
+   {
+    "id": "espn13_3_6",
+    "wk": 13,
+    "a": "Proud",
+    "as": 110.5,
+    "b": "TimO",
+    "bs": 108.5
+   },
+   {
+    "id": "espn13_4_5",
+    "wk": 13,
+    "a": "Andrew",
+    "as": 72.5,
+    "b": "Doug",
+    "bs": 73.5
+   },
+   {
+    "id": "espn13_8_7",
+    "wk": 13,
+    "a": "Mr Coin",
+    "as": 51.0,
+    "b": "Kingy",
+    "bs": 95.0
    }
   ]
  },
@@ -1102,62 +1134,62 @@
    ]
   }
  ],
- "updated": "7 Dec 2026",
+ "updated": "8 Dec 2026",
  "live": {
-  "week": 13,
+  "week": 14,
   "playoffs": false,
-  "updated": "2026-12-07T17:51+10:00",
+  "updated": "2026-12-08T20:49+10:00",
   "matchups": [
    {
-    "a": "Andrew",
-    "an": "No Fourths Given",
-    "as": 72.5,
-    "ap": 1.0,
-    "aj": 72,
-    "b": "Doug",
-    "bn": "King Henry VIII",
-    "bs": 72.5,
-    "bp": 0.0,
-    "bj": 72,
-    "final": false
-   },
-   {
-    "a": "Proud",
-    "an": "TUTEN MY OWN HORN",
-    "as": 106.5,
-    "ap": 0.9,
-    "aj": 117,
+    "a": "Doug",
+    "an": "King Henry VIII",
+    "as": 0,
+    "ap": 0.59,
+    "aj": 104,
     "b": "TimO",
     "bn": "Run CMC",
-    "bs": 80.0,
-    "bp": 0.1,
-    "bj": 106,
+    "bs": 0,
+    "bp": 0.41,
+    "bj": 93,
     "final": false
    },
    {
-    "a": "Mayhew",
-    "an": "Boiling Kittle",
-    "as": 109.0,
-    "ap": 0.01,
-    "aj": 109,
-    "b": "Joe",
-    "bn": "Peter Mahomes",
-    "bs": 107.0,
-    "bp": 0.99,
-    "bj": 135,
+    "a": "Joe",
+    "an": "Peter Mahomes",
+    "as": 0,
+    "ap": 0.48,
+    "aj": 82,
+    "b": "Andrew",
+    "bn": "No Fourths Given",
+    "bs": 0,
+    "bp": 0.52,
+    "bj": 84,
+    "final": false
+   },
+   {
+    "a": "Kingy",
+    "an": "Purdy Mouth",
+    "as": 0,
+    "ap": 0.76,
+    "aj": 104,
+    "b": "Proud",
+    "bn": "TUTEN MY OWN HORN",
+    "bs": 0,
+    "bp": 0.24,
+    "bj": 78,
     "final": false
    },
    {
     "a": "Mr Coin",
     "an": "Mr Coin 2.0",
-    "as": 44.0,
-    "ap": 0.02,
-    "aj": 79,
-    "b": "Kingy",
-    "bn": "Purdy Mouth",
-    "bs": 77.5,
-    "bp": 0.98,
-    "bj": 94,
+    "as": 0,
+    "ap": 0.3,
+    "aj": 89,
+    "b": "Mayhew",
+    "bn": "Boiling Kittle",
+    "bs": 0,
+    "bp": 0.7,
+    "bj": 113,
     "final": false
    }
   ]
@@ -1169,27 +1201,6 @@
   "divisions": [
    "League Standings"
   ],
-  "upcoming": [
-   {
-    "wk": 14,
-    "a": "Doug",
-    "b": "TimO"
-   },
-   {
-    "wk": 14,
-    "a": "Joe",
-    "b": "Andrew"
-   },
-   {
-    "wk": 14,
-    "a": "Kingy",
-    "b": "Proud"
-   },
-   {
-    "wk": 14,
-    "a": "Mr Coin",
-    "b": "Mayhew"
-   }
-  ]
+  "upcoming": []
  }
 }

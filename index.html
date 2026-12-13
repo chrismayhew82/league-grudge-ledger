@@ -212,6 +212,7 @@ body{background:var(--turf);color:var(--chalk);font-family:var(--f-body);font-si
 .xlink{position:absolute;top:16px;right:18px;z-index:3;font:600 13px var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.25)}.xlink:hover{color:var(--chalk);border-color:var(--flag)}.board-top .eyebrow{padding-right:170px}@media (max-width:560px){.xlink{top:12px;right:12px;font-size:11px;padding:4px 9px}.board-top .eyebrow{padding-right:0;margin-top:22px}}
 .yr .fn{margin-top:8px;font-size:12px;line-height:1.35;color:var(--chalk-dim)}
 .notes{margin:12px 0 0;padding-left:20px;list-style:disc}.notes li{margin:0 0 6px;padding-left:2px}.notes li::marker{color:var(--flag)}
+.form-ctl{display:flex;gap:10px;flex-wrap:wrap}.form-ctl .seg button{padding:5px 10px;font-size:13px}.form-panel{margin-top:20px}
 </style>
 </head>
 <body>
@@ -222,7 +223,7 @@ body{background:var(--turf);color:var(--chalk);font-family:var(--f-body);font-si
 var S=null;
 var app=document.getElementById('app');
 var canWrite=false, artifactNS=null, busy=false;
-var ui=null;function initUi(){ui={luckYear:S.current.year,logOpen:false,editor:null,ledgerView:'active',sortKey:'w',sortDir:-1,archiveYear:S.history.length?S.history[0].year:null};}
+var ui=null;function initUi(){ui={formMetric:'pf',formSmooth:true,formFocus:null,luckYear:S.current.year,logOpen:false,editor:null,ledgerView:'active',sortKey:'w',sortDir:-1,archiveYear:S.history.length?S.history[0].year:null};}
 
 /* ---------- helpers ---------- */
 function el(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==='text')e.textContent=v;else if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}
@@ -324,6 +325,7 @@ function render(){
   app.appendChild(renderFooter());
   window.scrollTo(0,scroll);
   drawLuck(luckRows());
+  drawForm();
 }
 
 function renderBoard(cur,at,wk){
@@ -388,6 +390,7 @@ function renderCurrent(cur,wk){
     el('div',{class:'tbl-wrap'},[tbl]),
     el('div',{class:'panel'},[el('div',{class:'luck-head'},[el('div',{class:'eyebrow',text:'The luck quadrant'}),luckSel()]),el('p',{class:'note',text:'Points scored vs points copped, each relative to the league average. Up and right means you are good but the schedule keeps mugging you.'}),el('div',{class:'chart',id:'luck'})])
   ]));
+  sec.appendChild(formPanel());
   if(canWrite)sec.appendChild(el('div',{class:'actions'},[
       el('button',{onclick:function(){openEditor('week');},text:'Log week '+(wk+1)}),
       el('button',{class:'ghost',onclick:function(){openEditor('adjust');},text:'Fix totals'}),
@@ -674,6 +677,93 @@ function drawLuck(cur){
   host.appendChild(el('div',{class:'luck-key'},ui.luckYear===S.current.year?[el('span',null,[el('i',{style:'background:#f4c430'}),'Top of the table']),el('span',null,[el('i',{style:'background:#8a5d36'}),'Cellar'])]:[el('span',null,[el('i',{style:'background:#f4c430'}),'Champ']),el('span',null,[el('i',{style:'background:#8a5d36'}),'Turd']),el('span',{text:'Regular season '+ui.luckYear})]));
 }
 
+
+/* ---------- form lines (weekly scoring trend) ---------- */
+var FORM_COL=['#f4c430','#e5583c','#6fd18a','#5bb5f0','#c58cf0','#f08cbc','#eef3ea','#f0a35b','#8ad7d0'];
+function formGames(){
+  var y=ui.luckYear;
+  if(y===S.current.year)return S.current.games.map(function(g){return {wk:g.wk,a:g.a,as:g.as,b:g.b,bs:g.bs};});
+  if(!WEEKLY)return [];
+  return WEEKLY.games.filter(function(g){return g[0]===y&&!g[6];}).map(function(g){return {wk:g[1],a:g[2],as:g[3],b:g[4],bs:g[5]};});
+}
+function formSeries(){
+  var G=formGames();if(!G.length)return null;
+  var weeks=[],byWk={};G.forEach(function(g){if(!byWk[g.wk]){byWk[g.wk]=[];weeks.push(g.wk);}byWk[g.wk].push(g);});
+  weeks.sort(function(a,b){return a-b;});
+  var teams=[];G.forEach(function(g){if(teams.indexOf(g.a)<0)teams.push(g.a);if(teams.indexOf(g.b)<0)teams.push(g.b);});
+  var m=ui.formMetric,raw={};teams.forEach(function(t){raw[t]=[];});
+  weeks.forEach(function(w){
+    var gs=byWk[w],tot=0,c=0;gs.forEach(function(g){tot+=g.as+g.bs;c+=2;});var avg=tot/c;
+    teams.forEach(function(t){
+      var g=gs.filter(function(x){return x.a===t||x.b===t;})[0];
+      if(!g){raw[t].push(null);return;}
+      var pf=g.a===t?g.as:g.bs,pa=g.a===t?g.bs:g.as;
+      raw[t].push(m==='pf'?pf-avg:m==='pa'?avg-pa:pf-pa);
+    });
+  });
+  var out={};
+  teams.forEach(function(t){out[t]=raw[t].map(function(v,i){
+    if(v==null)return null;if(!ui.formSmooth)return v;
+    var a=0,n=0;for(var k=Math.max(0,i-2);k<=i;k++){if(raw[t][k]!=null){a+=raw[t][k];n++;}}return a/n;});});
+  return {weeks:weeks,teams:teams,vals:out,raw:raw};
+}
+function formPanel(){
+  function seg(label,opts,key,fn){return el('div',{class:'seg',role:'group','aria-label':label},opts.map(function(o){return el('button',{'aria-pressed':String(fn(o[0])),onclick:function(){ui[key]=o[2]!==undefined?o[2]:o[0];render();},text:o[1]});}));}
+  var heads=el('div',{class:'luck-head'},[el('div',{class:'eyebrow',text:'Form lines · '+ui.luckYear}),
+    el('div',{class:'form-ctl'},[
+      seg('Measure',[['pf','Scoring'],['pa','Defence'],['net','Net']],'formMetric',function(v){return ui.formMetric===v;}),
+      seg('Smoothing',[['s','3-wk avg',true],['r','Weekly',false]],'formSmooth',function(v){return ui.formSmooth===(v==='s');})])]);
+  var notes={pf:'Points scored each week against that week\'s league average. Above the line = scoring better than the pack.',pa:'Points you held the other side to, against the league average. Above the line = tight defence (or soft opponents).',net:'Average winning margin: your score minus your opponent\'s. Pure performance, ignoring whether it turned into a win.'};
+  return el('div',{class:'panel form-panel'},[heads,el('p',{class:'note',text:notes[ui.formMetric]+' Tap a name to follow one team.'}),el('div',{class:'chart',id:'form'}),el('p',{class:'note',id:'form-cap'})]);
+}
+function drawForm(){
+  var host=document.getElementById('form');if(!host)return;host.textContent='';
+  var D=formSeries(),cap=document.getElementById('form-cap');
+  if(!D||D.weeks.length<2){host.appendChild(el('p',{class:'note',text:'No week-by-week scores for this season.'}));if(cap)cap.textContent='';return;}
+  var W=Math.max(300,host.clientWidth||600),H=Math.round(Math.min(420,Math.max(300,W*0.62))),m={l:40,r:W<520?58:78,t:14,b:30};
+  var all=[];D.teams.forEach(function(t){D.vals[t].forEach(function(v){if(v!=null)all.push(v);});});
+  var lo=Math.min.apply(null,all.concat([0])),hi=Math.max.apply(null,all.concat([0])),pad=(hi-lo)*0.08||5;lo-=pad;hi+=pad;
+  var n=D.weeks.length;
+  function X(i){return m.l+i/(n-1)*(W-m.l-m.r);}function Y(v){return H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);}
+  var NS='http://www.w3.org/2000/svg';function s(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+  var svg=s('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Weekly scoring form for each team'});
+  var step=Math.max(1,Math.ceil((hi-lo)/5/10)*10);
+  for(var v=Math.ceil(lo/step)*step;v<=hi;v+=step){svg.appendChild(s('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===0?'rgba(238,243,234,.5)':'rgba(238,243,234,.08)','stroke-dasharray':v===0?'5 4':null}));
+    svg.appendChild(s('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#a3b8a7'},(v>0?'+':'')+v));}
+  var wstep=n>10?2:1;D.weeks.forEach(function(w,i){if(i%wstep===0||i===n-1)svg.appendChild(s('text',{x:X(i),y:H-9,'text-anchor':'middle','font-size':11,fill:'#a3b8a7'},'W'+w));});
+  svg.appendChild(s('text',{x:m.l+4,y:Y(0)-5,'font-size':10,fill:'#a3b8a7','letter-spacing':'.08em'},'LEAGUE AVERAGE'));
+  var f=ui.formFocus;
+  function col(t){return FORM_COL[D.teams.indexOf(t)%FORM_COL.length];}
+  function lastIdx(t){for(var i=n-1;i>=0;i--)if(D.vals[t][i]!=null)return i;return -1;}
+  var order=D.teams.slice().sort(function(a,b){return (f===a)-(f===b);});
+  order.forEach(function(t){
+    var pts=[];D.vals[t].forEach(function(v,i){if(v!=null)pts.push([X(i),Y(v)]);});
+    var on=!f||f===t;
+    var d=pts.map(function(q,i){
+      if(i===0)return 'M'+q[0].toFixed(1)+' '+q[1].toFixed(1);
+      var p=pts[i-1],cx=(p[0]+q[0])/2;return 'C'+cx.toFixed(1)+' '+p[1].toFixed(1)+' '+cx.toFixed(1)+' '+q[1].toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('');
+    var g=s('g',{style:'cursor:pointer',opacity:on?1:0.14});
+    g.appendChild(s('path',{d:d,fill:'none',stroke:'transparent','stroke-width':14}));
+    g.appendChild(s('path',{d:d,fill:'none',stroke:col(t),'stroke-width':f===t?4:t==='Mayhew'&&!f?3.5:2.4,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    var e=pts[pts.length-1];g.appendChild(s('circle',{cx:e[0],cy:e[1],r:f===t?5:3.5,fill:col(t)}));
+    g.addEventListener('click',function(){ui.formFocus=ui.formFocus===t?null:t;drawForm();});
+    svg.appendChild(g);});
+  // end labels, spread so names never overlap
+  var labs=D.teams.map(function(t){var i=lastIdx(t);return {t:t,y:Y(D.vals[t][i]),i:i};}).sort(function(a,b){return a.y-b.y;});
+  var gap=13;for(var k=1;k<labs.length;k++)if(labs[k].y-labs[k-1].y<gap)labs[k].y=labs[k-1].y+gap;
+  var over=labs[labs.length-1].y-(H-m.b);if(over>0)labs.forEach(function(l){l.y-=over;});
+  labs.forEach(function(l){var on=!f||f===l.t;
+    var tx=s('text',{x:X(l.i)+9,y:l.y+4,'font-size':W<520?11:13,'font-weight':600,fill:col(l.t),opacity:on?1:0.3,style:'cursor:pointer'},l.t);
+    tx.addEventListener('click',function(){ui.formFocus=ui.formFocus===l.t?null:l.t;drawForm();});svg.appendChild(tx);});
+  host.appendChild(svg);
+  // caption: who is hot / cold over the last three weeks versus their own season
+  if(cap){var best=null,worst=null,unit=ui.formMetric==='pf'?'scoring':ui.formMetric==='pa'?'defence':'margin';
+    D.teams.forEach(function(t){var r=D.raw[t].filter(function(v){return v!=null;});if(r.length<5)return;
+      var a3=r.slice(-3).reduce(function(x,y){return x+y;},0)/3,all=r.reduce(function(x,y){return x+y;},0)/r.length,dlt=a3-all;
+      if(!best||dlt>best.d)best={t:t,d:dlt};if(!worst||dlt<worst.d)worst={t:t,d:dlt};});
+    cap.textContent=best?'Last three weeks v own season ('+unit+'): hottest '+best.t+' ('+(best.d>0?'+':'')+best.d.toFixed(1)+' a game), coldest '+worst.t+' ('+(worst.d>0?'+':'')+worst.d.toFixed(1)+').':'';}
+}
+
 /* ---------- loading ---------- */
 var lastStamp=null;
 var WEEKLY=null,weeklyTried=false;
@@ -684,7 +774,7 @@ function load(){
   .then(function(d){var stamp=JSON.stringify(d);if(stamp===lastStamp)return;lastStamp=stamp;S=d;if(!ui)initUi();render();})
   .catch(function(){if(!S){app.textContent='';app.appendChild(el('div',{class:'empty',text:'Could not load the league data. Check your connection and pull to refresh.'}));}});
 }
-var rt;window.addEventListener('resize',function(){if(!S)return;clearTimeout(rt);rt=setTimeout(function(){drawLuck(luckRows());},150);});
+var rt;window.addEventListener('resize',function(){if(!S)return;clearTimeout(rt);rt=setTimeout(function(){drawLuck(luckRows());drawForm();},150);});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
 setInterval(function(){if(!document.hidden)load();},5*60*1000);
 load();

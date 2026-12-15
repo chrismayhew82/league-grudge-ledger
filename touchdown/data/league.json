@@ -364,6 +364,30 @@
     "as": 92.0,
     "b": "Joseph",
     "bs": 59.0
+   },
+   {
+    "id": "espn14_1_6",
+    "wk": 14,
+    "a": "Christopher",
+    "as": 131.0,
+    "b": "Andrew",
+    "bs": 111.0
+   },
+   {
+    "id": "espn14_3_2",
+    "wk": 14,
+    "a": "Michael",
+    "as": 192.0,
+    "b": "Tim P",
+    "bs": 142.0
+   },
+   {
+    "id": "espn14_7_5",
+    "wk": 14,
+    "a": "Joseph",
+    "as": 186.0,
+    "b": "Tim O",
+    "bs": 135.0
    }
   ]
  },
@@ -1859,49 +1883,49 @@
    ]
   }
  ],
- "updated": "15 Dec 2026",
+ "updated": "16 Dec 2026",
  "live": {
-  "week": 14,
+  "week": 15,
   "playoffs": false,
-  "updated": "2026-12-15T14:46+10:00",
+  "updated": "2026-12-16T05:27+10:00",
   "matchups": [
    {
-    "a": "Joseph",
-    "an": "Dharma Initiative",
-    "as": 186.0,
-    "ap": 1.0,
-    "aj": 186,
-    "b": "Tim O",
-    "bn": "Tush Pushers",
-    "bs": 135.0,
-    "bp": 0.0,
-    "bj": 135,
+    "a": "Tim P",
+    "an": "Hall or Nothing",
+    "as": 0,
+    "ap": 0.45,
+    "aj": 143,
+    "b": "Joseph",
+    "bn": "Dharma Initiative",
+    "bs": 0,
+    "bp": 0.55,
+    "bj": 152,
+    "final": false
+   },
+   {
+    "a": "Tim O",
+    "an": "Tush Pushers",
+    "as": 0,
+    "ap": 0.7,
+    "aj": 171,
+    "b": "Andrew",
+    "bn": "Ben down to Brown Town",
+    "bs": 0,
+    "bp": 0.3,
+    "bj": 131,
     "final": false
    },
    {
     "a": "Christopher",
     "an": "1982 Champs",
-    "as": 131.0,
-    "ap": 1.0,
-    "aj": 131,
-    "b": "Andrew",
-    "bn": "Ben down to Brown Town",
-    "bs": 111.0,
-    "bp": 0.0,
-    "bj": 111,
-    "final": false
-   },
-   {
-    "a": "Michael",
-    "an": "Your Team Is My Bye Week",
-    "as": 192.0,
-    "ap": 1.0,
-    "aj": 192,
-    "b": "Tim P",
-    "bn": "Hall or Nothing",
-    "bs": 142.0,
-    "bp": 0.0,
-    "bj": 142,
+    "as": 0,
+    "ap": 0.51,
+    "aj": 172,
+    "b": "Michael",
+    "bn": "Your Team Is My Bye Week",
+    "bs": 0,
+    "bp": 0.49,
+    "bj": 171,
     "final": false
    }
   ]
@@ -1913,22 +1937,6 @@
   "divisions": [
    "Division 1"
   ],
-  "upcoming": [
-   {
-    "wk": 15,
-    "a": "Christopher",
-    "b": "Michael"
-   },
-   {
-    "wk": 15,
-    "a": "Tim O",
-    "b": "Andrew"
-   },
-   {
-    "wk": 15,
-    "a": "Tim P",
-    "b": "Joseph"
-   }
-  ]
+  "upcoming": []
  }
 }

@@ -1863,19 +1863,19 @@
  "live": {
   "week": 14,
   "playoffs": false,
-  "updated": "2026-12-15T12:00+10:00",
+  "updated": "2026-12-15T14:46+10:00",
   "matchups": [
    {
     "a": "Joseph",
     "an": "Dharma Initiative",
     "as": 186.0,
-    "ap": 0.99,
+    "ap": 1.0,
     "aj": 186,
     "b": "Tim O",
     "bn": "Tush Pushers",
-    "bs": 129.0,
-    "bp": 0.01,
-    "bj": 137,
+    "bs": 135.0,
+    "bp": 0.0,
+    "bj": 135,
     "final": false
    },
    {

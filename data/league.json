@@ -1134,31 +1134,31 @@
    ]
   }
  ],
- "updated": "14 Dec 2026",
+ "updated": "15 Dec 2026",
  "live": {
   "week": 14,
   "playoffs": false,
-  "updated": "2026-12-14T14:57+10:00",
+  "updated": "2026-12-15T12:00+10:00",
   "matchups": [
    {
     "a": "Doug",
     "an": "King Henry VIII",
     "as": 113.0,
-    "ap": 0.91,
+    "ap": 0.95,
     "aj": 113,
     "b": "TimO",
     "bn": "Run CMC",
-    "bs": 95.5,
-    "bp": 0.09,
+    "bs": 98.5,
+    "bp": 0.05,
     "bj": 106,
     "final": false
    },
    {
     "a": "Joe",
     "an": "Peter Mahomes",
-    "as": 90.0,
+    "as": 95.5,
     "ap": 0.99,
-    "aj": 109,
+    "aj": 110,
     "b": "Andrew",
     "bn": "No Fourths Given",
     "bs": 86.0,
@@ -1174,7 +1174,7 @@
     "aj": 108,
     "b": "Proud",
     "bn": "TUTEN MY OWN HORN",
-    "bs": 82.0,
+    "bs": 84.0,
     "bp": 0.01,
     "bj": 92,
     "final": false

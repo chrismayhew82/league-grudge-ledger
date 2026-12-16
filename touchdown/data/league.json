@@ -1887,7 +1887,7 @@
  "live": {
   "week": 15,
   "playoffs": false,
-  "updated": "2026-12-16T05:27+10:00",
+  "updated": "2026-12-16T10:30+10:00",
   "matchups": [
    {
     "a": "Tim P",
@@ -1919,13 +1919,13 @@
     "a": "Christopher",
     "an": "1982 Champs",
     "as": 0,
-    "ap": 0.51,
+    "ap": 0.5,
     "aj": 172,
     "b": "Michael",
     "bn": "Your Team Is My Bye Week",
     "bs": 0,
-    "bp": 0.49,
-    "bj": 171,
+    "bp": 0.5,
+    "bj": 172,
     "final": false
    }
   ]

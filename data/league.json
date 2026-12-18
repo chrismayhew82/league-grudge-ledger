@@ -1166,49 +1166,49 @@
    ]
   }
  ],
- "updated": "16 Dec 2026",
+ "updated": "18 Dec 2026",
  "live": {
   "week": 15,
   "playoffs": true,
-  "updated": "2026-12-16T05:27+10:00",
+  "updated": "2026-12-18T15:01+10:00",
   "matchups": [
    {
     "a": "Proud",
     "an": "TUTEN MY OWN HORN",
-    "as": 0,
-    "ap": 0.34,
-    "aj": 95,
+    "as": 2.5,
+    "ap": 0.22,
+    "aj": 85,
     "b": "Mayhew",
     "bn": "Boiling Kittle",
-    "bs": 0,
-    "bp": 0.66,
-    "bj": 115,
+    "bs": 20.0,
+    "bp": 0.78,
+    "bj": 120,
     "final": false
    },
    {
     "a": "Mr Coin",
     "an": "Mr Coin 2.0",
     "as": 0,
-    "ap": 0.47,
-    "aj": 101,
+    "ap": 0.56,
+    "aj": 104,
     "b": "Andrew",
     "bn": "No Fourths Given",
-    "bs": 0,
-    "bp": 0.53,
-    "bj": 105,
+    "bs": 1.0,
+    "bp": 0.44,
+    "bj": 97,
     "final": false
    },
    {
     "a": "TimO",
     "an": "Run CMC",
-    "as": 0,
-    "ap": 0.64,
-    "aj": 121,
+    "as": 36.0,
+    "ap": 0.8,
+    "aj": 127,
     "b": "Doug",
     "bn": "King Henry VIII",
-    "bs": 0,
-    "bp": 0.36,
-    "bj": 103,
+    "bs": 11.0,
+    "bp": 0.2,
+    "bj": 94,
     "final": false
    }
   ]

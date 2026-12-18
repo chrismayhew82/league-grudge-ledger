@@ -1883,48 +1883,48 @@
    ]
   }
  ],
- "updated": "16 Dec 2026",
+ "updated": "18 Dec 2026",
  "live": {
   "week": 15,
   "playoffs": false,
-  "updated": "2026-12-16T19:21+10:00",
+  "updated": "2026-12-18T15:01+10:00",
   "matchups": [
    {
     "a": "Tim P",
     "an": "Hall or Nothing",
     "as": 0,
-    "ap": 0.45,
-    "aj": 143,
+    "ap": 0.47,
+    "aj": 151,
     "b": "Joseph",
     "bn": "Dharma Initiative",
     "bs": 0,
-    "bp": 0.55,
-    "bj": 152,
+    "bp": 0.53,
+    "bj": 157,
     "final": false
    },
    {
     "a": "Tim O",
     "an": "Tush Pushers",
-    "as": 0,
-    "ap": 0.7,
-    "aj": 171,
+    "as": 118.0,
+    "ap": 0.98,
+    "aj": 195,
     "b": "Andrew",
     "bn": "Ben down to Brown Town",
     "bs": 0,
-    "bp": 0.3,
-    "bj": 131,
+    "bp": 0.02,
+    "bj": 99,
     "final": false
    },
    {
     "a": "Christopher",
     "an": "1982 Champs",
-    "as": 0,
-    "ap": 0.48,
-    "aj": 172,
+    "as": 55.0,
+    "ap": 0.57,
+    "aj": 188,
     "b": "Michael",
     "bn": "Your Team Is My Bye Week",
     "bs": 0,
-    "bp": 0.52,
+    "bp": 0.43,
     "bj": 175,
     "final": false
    }

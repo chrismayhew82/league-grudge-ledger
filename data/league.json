@@ -1170,19 +1170,19 @@
  "live": {
   "week": 15,
   "playoffs": true,
-  "updated": "2026-12-21T11:57+10:00",
+  "updated": "2026-12-21T15:19+10:00",
   "matchups": [
    {
     "a": "Proud",
     "an": "TUTEN MY OWN HORN",
-    "as": 91.0,
-    "ap": 0.83,
-    "aj": 106,
+    "as": 107.5,
+    "ap": 1.0,
+    "aj": 108,
     "b": "Mayhew",
     "bn": "Boiling Kittle",
-    "bs": 95.5,
-    "bp": 0.17,
-    "bj": 101,
+    "bs": 98.5,
+    "bp": 0.0,
+    "bj": 98,
     "final": false
    },
    {
@@ -1202,13 +1202,13 @@
     "a": "TimO",
     "an": "Run CMC",
     "as": 104.0,
-    "ap": 0.25,
+    "ap": 0.43,
     "aj": 113,
     "b": "Doug",
     "bn": "King Henry VIII",
-    "bs": 94.5,
-    "bp": 0.75,
-    "bj": 120,
+    "bs": 104.5,
+    "bp": 0.57,
+    "bj": 114,
     "final": false
    }
   ]

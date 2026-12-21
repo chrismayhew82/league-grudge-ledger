@@ -1887,19 +1887,19 @@
  "live": {
   "week": 15,
   "playoffs": false,
-  "updated": "2026-12-21T11:57+10:00",
+  "updated": "2026-12-21T15:19+10:00",
   "matchups": [
    {
     "a": "Tim P",
     "an": "Hall or Nothing",
-    "as": 101.0,
+    "as": 110.0,
     "ap": 0.01,
     "aj": 133,
     "b": "Joseph",
     "bn": "Dharma Initiative",
-    "bs": 160.0,
+    "bs": 165.0,
     "bp": 0.99,
-    "bj": 187,
+    "bj": 165,
     "final": false
    },
    {
@@ -1918,14 +1918,14 @@
    {
     "a": "Christopher",
     "an": "1982 Champs",
-    "as": 144.0,
-    "ap": 0.38,
-    "aj": 177,
+    "as": 183.0,
+    "ap": 0.0,
+    "aj": 183,
     "b": "Michael",
     "bn": "Your Team Is My Bye Week",
-    "bs": 171.0,
-    "bp": 0.62,
-    "bj": 179,
+    "bs": 186.0,
+    "bp": 1.0,
+    "bj": 186,
     "final": false
    }
   ]

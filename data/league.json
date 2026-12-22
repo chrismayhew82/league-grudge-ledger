@@ -1166,11 +1166,11 @@
    ]
   }
  ],
- "updated": "21 Dec 2026",
+ "updated": "22 Dec 2026",
  "live": {
   "week": 15,
   "playoffs": true,
-  "updated": "2026-12-21T15:19+10:00",
+  "updated": "2026-12-22T16:35+10:00",
   "matchups": [
    {
     "a": "Proud",
@@ -1189,26 +1189,26 @@
     "a": "Mr Coin",
     "an": "Mr Coin 2.0",
     "as": 127.0,
-    "ap": 0.99,
+    "ap": 1.0,
     "aj": 127,
     "b": "Andrew",
     "bn": "No Fourths Given",
-    "bs": 65.0,
-    "bp": 0.01,
-    "bj": 100,
+    "bs": 94.5,
+    "bp": 0.0,
+    "bj": 94,
     "final": false
    },
    {
     "a": "TimO",
     "an": "Run CMC",
-    "as": 104.0,
-    "ap": 0.43,
-    "aj": 113,
+    "as": 112.5,
+    "ap": 1.0,
+    "aj": 112,
     "b": "Doug",
     "bn": "King Henry VIII",
-    "bs": 104.5,
-    "bp": 0.57,
-    "bj": 114,
+    "bs": 112.5,
+    "bp": 0.0,
+    "bj": 112,
     "final": false
    }
   ]

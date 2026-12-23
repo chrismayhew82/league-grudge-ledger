@@ -1170,19 +1170,19 @@
  "live": {
   "week": 16,
   "playoffs": true,
-  "updated": "2026-12-23T10:47+10:00",
+  "updated": "2026-12-23T19:13+10:00",
   "matchups": [
    {
     "a": "Kingy",
     "an": "Purdy Mouth",
     "as": 0,
-    "ap": 0.39,
+    "ap": 0.32,
     "aj": 93,
     "b": "Proud",
     "bn": "TUTEN MY OWN HORN",
     "bs": 0,
-    "bp": 0.61,
-    "bj": 105,
+    "bp": 0.68,
+    "bj": 113,
     "final": false
    },
    {

@@ -1911,7 +1911,7 @@
  "live": {
   "week": 16,
   "playoffs": true,
-  "updated": "2026-12-23T10:47+10:00",
+  "updated": "2026-12-23T19:13+10:00",
   "matchups": [
    {
     "a": "Christopher",
@@ -1930,13 +1930,13 @@
     "a": "Tim O",
     "an": "Tush Pushers",
     "as": 0,
-    "ap": 0.48,
+    "ap": 0.64,
     "aj": 161,
     "b": "Michael",
     "bn": "Your Team Is My Bye Week",
     "bs": 0,
-    "bp": 0.52,
-    "bj": 165,
+    "bp": 0.36,
+    "bj": 136,
     "final": false
    },
    {

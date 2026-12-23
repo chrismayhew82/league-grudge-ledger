@@ -388,6 +388,30 @@
     "as": 186.0,
     "b": "Tim O",
     "bs": 135.0
+   },
+   {
+    "id": "espn15_1_3",
+    "wk": 15,
+    "a": "Christopher",
+    "as": 183.0,
+    "b": "Michael",
+    "bs": 186.0
+   },
+   {
+    "id": "espn15_2_7",
+    "wk": 15,
+    "a": "Tim P",
+    "as": 137.0,
+    "b": "Joseph",
+    "bs": 165.0
+   },
+   {
+    "id": "espn15_5_6",
+    "wk": 15,
+    "a": "Tim O",
+    "as": 190.0,
+    "b": "Andrew",
+    "bs": 74.0
    }
   ]
  },
@@ -1883,49 +1907,49 @@
    ]
   }
  ],
- "updated": "22 Dec 2026",
+ "updated": "23 Dec 2026",
  "live": {
-  "week": 15,
-  "playoffs": false,
-  "updated": "2026-12-22T16:35+10:00",
+  "week": 16,
+  "playoffs": true,
+  "updated": "2026-12-23T10:47+10:00",
   "matchups": [
    {
-    "a": "Tim P",
-    "an": "Hall or Nothing",
-    "as": 137.0,
-    "ap": 0.0,
-    "aj": 137,
+    "a": "Christopher",
+    "an": "1982 Champs",
+    "as": 0,
+    "ap": 0.56,
+    "aj": 169,
     "b": "Joseph",
     "bn": "Dharma Initiative",
-    "bs": 165.0,
-    "bp": 1.0,
-    "bj": 165,
+    "bs": 0,
+    "bp": 0.44,
+    "bj": 158,
     "final": false
    },
    {
     "a": "Tim O",
     "an": "Tush Pushers",
-    "as": 190.0,
-    "ap": 1.0,
-    "aj": 190,
-    "b": "Andrew",
-    "bn": "Ben down to Brown Town",
-    "bs": 74.0,
-    "bp": 0.0,
-    "bj": 74,
+    "as": 0,
+    "ap": 0.48,
+    "aj": 161,
+    "b": "Michael",
+    "bn": "Your Team Is My Bye Week",
+    "bs": 0,
+    "bp": 0.52,
+    "bj": 165,
     "final": false
    },
    {
-    "a": "Christopher",
-    "an": "1982 Champs",
-    "as": 183.0,
-    "ap": 0.0,
-    "aj": 183,
-    "b": "Michael",
-    "bn": "Your Team Is My Bye Week",
-    "bs": 186.0,
-    "bp": 1.0,
-    "bj": 186,
+    "a": "Tim P",
+    "an": "Hall or Nothing",
+    "as": 0,
+    "ap": 0.78,
+    "aj": 136,
+    "b": "Andrew",
+    "bn": "Ben down to Brown Town",
+    "bs": 0,
+    "bp": 0.22,
+    "bj": 90,
     "final": false
    }
   ]

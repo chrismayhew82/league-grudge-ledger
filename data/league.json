@@ -1170,32 +1170,32 @@
  "live": {
   "week": 16,
   "playoffs": true,
-  "updated": "2026-12-28T12:45+10:00",
+  "updated": "2026-12-28T16:01+10:00",
   "matchups": [
    {
     "a": "Kingy",
     "an": "Purdy Mouth",
-    "as": 82.0,
-    "ap": 0.02,
-    "aj": 110,
+    "as": 85.0,
+    "ap": 0.01,
+    "aj": 105,
     "b": "Proud",
     "bn": "TUTEN MY OWN HORN",
-    "bs": 102.0,
-    "bp": 0.98,
-    "bj": 138,
+    "bs": 106.0,
+    "bp": 0.99,
+    "bj": 130,
     "final": false
    },
    {
     "a": "Joe",
     "an": "Peter Mahomes",
-    "as": 51.0,
+    "as": 54.5,
     "ap": 0.01,
-    "aj": 58,
+    "aj": 54,
     "b": "Mr Coin",
     "bn": "Mr Coin 2.0",
-    "bs": 85.0,
+    "bs": 96.0,
     "bp": 0.99,
-    "bj": 105,
+    "bj": 108,
     "final": false
    },
    {
@@ -1208,19 +1208,19 @@
     "bn": "No Fourths Given",
     "bs": 78.5,
     "bp": 0.99,
-    "bj": 86,
+    "bj": 78,
     "final": false
    },
    {
     "a": "TimO",
     "an": "Run CMC",
-    "as": 95.0,
-    "ap": 0.93,
-    "aj": 107,
+    "as": 121.0,
+    "ap": 0.99,
+    "aj": 121,
     "b": "Doug",
     "bn": "King Henry VIII",
     "bs": 68.5,
-    "bp": 0.07,
+    "bp": 0.01,
     "bj": 94,
     "final": false
    }
